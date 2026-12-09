@@ -1,5 +1,5 @@
 var _smartsupp = window._smartsupp || {};
-_smartsupp.key = "YOUR_SMARTSUPP_CODE";
+_smartsupp.key = "fad754a74d76e158b2b685d863e8d3c53c985763";
 _smartsupp.color = "#570013";
 _smartsupp.offsetY = 84;
 window.smartsupp ||
