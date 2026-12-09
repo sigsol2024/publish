@@ -35,7 +35,17 @@
   var chat = document.createElement("button");
   chat.type = "button";
   chat.className = "vcp-x-modal-chat";
-  chat.textContent = "You can use the live chat button to speak to an agent now.";
+  var chatIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  chatIcon.setAttribute("viewBox", "0 0 24 24");
+  chatIcon.setAttribute("aria-hidden", "true");
+  chatIcon.setAttribute("class", "vcp-x-modal-chat-icon");
+  var chatPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  chatPath.setAttribute("fill", "currentColor");
+  chatPath.setAttribute("d", "M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z");
+  chatIcon.appendChild(chatPath);
+  var chatLabel = document.createElement("span");
+  chatLabel.textContent = "Or use the Livechat";
+  chat.append(chatIcon, chatLabel);
 
   card.append(close, title, lead, list, chat);
   dialog.append(card);
@@ -58,7 +68,7 @@
       fill(emails);
     } else {
       title.textContent = "Reserve now";
-      lead.textContent = "Call any of these numbers.";
+      lead.textContent = "Call or WhatsApp any of these numbers.";
       fill(phones);
     }
     dialog.showModal();
