@@ -146,6 +146,11 @@ h3 {
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.04em;
+  transition: color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.vcp-x-nav a:hover {
+  color: var(--burgundy);
 }
 
 .vcp-x-nav a[aria-current="page"] {
@@ -170,6 +175,20 @@ h3 {
   text-align: center;
   border-radius: 2px;
   box-shadow: inset 0 2px 0 var(--gold);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.vcp-x-btn:hover {
+  transform: translateY(-2px);
+  background: #6d0018;
+  border-color: #6d0018;
+  box-shadow: inset 0 2px 0 var(--gold), 0 8px 18px rgba(26, 28, 28, 0.18);
+}
+
+.vcp-x-btn:active {
+  transform: translateY(0);
+  box-shadow: inset 0 2px 0 var(--gold);
 }
 
 .vcp-x-btn:focus-visible,
@@ -185,15 +204,48 @@ h3 {
   border-color: rgba(255, 255, 255, 0.7);
 }
 
+.vcp-x-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--white);
+  color: var(--white);
+}
+
 .vcp-x-btn--line {
   background: transparent;
   color: var(--burgundy);
+}
+
+.vcp-x-btn--line:hover {
+  background: var(--burgundy);
+  color: var(--white);
+  border-color: var(--burgundy);
 }
 
 .vcp-x-btn--light {
   background: var(--white);
   color: var(--burgundy);
   border-color: var(--white);
+}
+
+.vcp-x-btn--light:hover {
+  background: var(--ivory);
+  color: var(--burgundy);
+  border-color: var(--ivory);
+}
+
+.vcp-x-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.vcp-x-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.vcp-x-hero-copy.vcp-x-reveal {
+  transition-delay: 0.08s;
 }
 
 .vcp-x-menu {
@@ -574,15 +626,29 @@ h3 {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: 36px;
-  align-items: center;
+  align-items: stretch;
   padding: 36px 0;
   border-top: 1px solid var(--line);
   scroll-margin-top: 128px;
 }
 
+.vcp-x-offer > .vcp-x-photo {
+  position: relative;
+  min-height: 320px;
+  height: 100%;
+}
+
+.vcp-x-offer > .vcp-x-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
 .vcp-x-offer img {
   width: 100%;
-  aspect-ratio: 5 / 3;
   object-fit: cover;
 }
 
@@ -755,6 +821,25 @@ h3 {
     animation: none;
     opacity: 0;
   }
+
+  .vcp-x-btn,
+  .vcp-x-nav a,
+  .vcp-x-modal-list a,
+  .vcp-x-modal-chat {
+    transition: none;
+  }
+
+  .vcp-x-btn:hover,
+  .vcp-x-btn:active {
+    transform: none;
+  }
+
+  .vcp-x-reveal,
+  .vcp-x-reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .vcp-x-stagger {
@@ -827,6 +912,19 @@ h3 {
   .vcp-x-strip,
   .vcp-x-pair {
     grid-template-columns: 1fr;
+  }
+
+  .vcp-x-offer > .vcp-x-photo {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 5 / 3;
+  }
+
+  .vcp-x-offer > .vcp-x-photo img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
   }
 
   .vcp-x-row {
@@ -1035,6 +1133,7 @@ h3 {
 .vcp-x-modal-list a {
   display: flex;
   align-items: center;
+  gap: 12px;
   min-height: 48px;
   padding: 10px 14px;
   background: var(--white);
@@ -1043,6 +1142,49 @@ h3 {
   font-weight: 600;
   border: 1px solid var(--line);
   box-shadow: inset 0 2px 0 var(--gold);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vcp-x-modal-list a:hover {
+  transform: translateY(-1px);
+  border-color: var(--burgundy);
+  box-shadow: inset 0 2px 0 var(--gold), 0 6px 14px rgba(26, 28, 28, 0.1);
+}
+
+.vcp-x-modal-action-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.vcp-x-modal-action--whatsapp {
+  color: #128c7e;
+}
+
+.vcp-x-modal-action--call {
+  color: var(--burgundy);
+}
+
+.vcp-x-modal-action--email {
+  color: var(--burgundy);
+}
+
+.vcp-x-modal-action-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.vcp-x-modal-action-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.vcp-x-modal-action-number {
+  font-size: 15px;
+  color: inherit;
 }
 
 .vcp-x-modal-chat {
@@ -1064,6 +1206,12 @@ h3 {
   text-align: center;
   cursor: pointer;
   box-shadow: inset 0 2px 0 var(--gold);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vcp-x-modal-chat:hover {
+  transform: translateY(-1px);
+  background: #6d0018;
 }
 
 .vcp-x-modal-chat-icon {
