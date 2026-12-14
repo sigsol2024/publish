@@ -48,12 +48,10 @@
   };
 
   var calls = [
-    { label: "0806 771 4453", href: "tel:+2348067714453" },
-    { label: "0813 880 2887", href: "tel:+2348138802887" }
+    { label: "0806 771 4453", href: "tel:+2348067714453" }
   ];
   var whatsapps = [
-    { label: "0816 604 5472", phone: "2348166045472" },
-    { label: "0902 689 6847", phone: "2349026896847" }
+    { label: "0816 604 5472", phone: "2348166045472" }
   ];
   var emailAddresses = [
     "reservations@vcphotels.com",
@@ -200,7 +198,7 @@
     } else {
       title.textContent = "Reserve now";
       lead.textContent =
-        "Call the top two numbers, or WhatsApp the bottom two. WhatsApp opens with your interest in " +
+        "Call or WhatsApp below. WhatsApp opens with your interest in " +
         offer.label +
         ".";
       fillPhone(offer);
