@@ -10,6 +10,11 @@
       detail: "Christmas stay packages at Victoria Crown Plaza, Victoria Island.",
       subject: "Christmas packages enquiry — VCP"
     },
+    "deluxe-king": {
+      label: "Deluxe King Christmas offer",
+      detail: "Deluxe King at Victoria Crown Plaza — ₦200,000 per night (was ₦300,000), inclusive of buffet breakfast. Valid until 31 December.",
+      subject: "Deluxe King Christmas offer enquiry — VCP"
+    },
     dining: {
       label: "Christmas dining at Alo Alo",
       detail: "Christmas Eve, Christmas Day or Boxing Day buffet at Alo Alo, Victoria Crown Plaza.",

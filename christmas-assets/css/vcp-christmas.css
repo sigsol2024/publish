@@ -373,7 +373,7 @@ h3 {
 
 .vcp-x-cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 18px;
 }
 
@@ -414,6 +414,41 @@ h3 {
   padding: 4px 10px;
   background: rgba(233, 193, 118, 0.28);
   border: 1px solid rgba(201, 161, 91, 0.85);
+}
+
+.vcp-x-deal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 16px;
+  margin: 12px 0 4px;
+}
+
+.vcp-x-price-was {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--burgundy-bright);
+}
+
+.vcp-x-deal .vcp-x-price {
+  margin: 0;
+  font-size: 22px;
+}
+
+.vcp-x-deal .vcp-x-price span {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.vcp-x-meta-deal {
+  color: var(--burgundy);
+  font-weight: 600;
 }
 
 .vcp-x-sittings {
@@ -677,7 +712,7 @@ h3 {
 
 .vcp-x-strip {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   border: 1px solid rgba(233, 193, 118, 0.7);
   border-top: 6px solid var(--pine);
   background: var(--white);
@@ -897,7 +932,8 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .vcp-x-cards {
+  .vcp-x-cards,
+  .vcp-x-strip {
     grid-template-columns: 1fr 1fr;
   }
 }
