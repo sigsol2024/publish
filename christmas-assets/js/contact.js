@@ -2,53 +2,63 @@
   var offers = {
     home: {
       label: "Christmas at Victoria Crown Plaza",
-      detail: "Christmas stays and Alo Alo dining at Victoria Crown Plaza, Victoria Island.",
-      subject: "Christmas enquiry — Victoria Crown Plaza"
+      detail: "General Christmas enquiry (stays or Alo Alo dining).",
+      source: "Christmas homepage",
+      subject: "Website enquiry — Christmas homepage — VCP"
     },
     packages: {
       label: "Christmas hotel packages",
-      detail: "Christmas stay packages at Victoria Crown Plaza, Victoria Island.",
-      subject: "Christmas packages enquiry — VCP"
+      detail: "General enquiry about Christmas stay packages.",
+      source: "Christmas packages page",
+      subject: "Website enquiry — Christmas packages page — VCP"
     },
     "deluxe-king": {
       label: "Deluxe King Christmas offer",
-      detail: "Deluxe King at Victoria Crown Plaza — ₦200,000 per night (was ₦300,000), inclusive of buffet breakfast. Valid until 31 December.",
-      subject: "Deluxe King Christmas offer enquiry — VCP"
+      detail: "Deluxe King room — ₦200,000 per night (was ₦300,000), buffet breakfast included, valid until 31 December.",
+      source: "Website · Deluxe King Christmas offer",
+      subject: "Website enquiry — Deluxe King Christmas offer — VCP"
     },
     dining: {
       label: "Christmas dining at Alo Alo",
-      detail: "Christmas Eve, Christmas Day or Boxing Day buffet at Alo Alo, Victoria Crown Plaza.",
-      subject: "Alo Alo Christmas dining enquiry — VCP"
+      detail: "General enquiry about Christmas Eve, Christmas Day or Boxing Day dining at Alo Alo.",
+      source: "Christmas dining page",
+      subject: "Website enquiry — Christmas dining page — Alo Alo"
     },
     "crown-family": {
       label: "Crown Family Christmas",
-      detail: "Crown Family Christmas package, 24–27 December 2026. Deluxe Twin ₦1,999,000 or Studio Suite ₦2,199,000 for a family of four.",
-      subject: "Crown Family Christmas enquiry — VCP"
+      detail: "24–27 December 2026, family of four — Deluxe Twin ₦1,999,000 or Studio Suite ₦2,199,000.",
+      source: "Packages page · Crown Family Christmas",
+      subject: "Website enquiry — Crown Family Christmas — VCP"
     },
     "festive-retreat": {
       label: "The Festive Retreat",
-      detail: "The Festive Retreat — Studio Suite for two at ₦600,000 per night, with breakfast and a massage for two.",
-      subject: "Festive Retreat enquiry — VCP"
+      detail: "Studio Suite for two — ₦600,000 per night, breakfast and a massage for two.",
+      source: "Packages page · The Festive Retreat",
+      subject: "Website enquiry — Festive Retreat — VCP"
     },
     "festive-escape": {
       label: "Festive Family Escape",
-      detail: "Festive Family Escape — Deluxe Twin at ₦350,000 per night (minimum two nights), breakfast for four.",
-      subject: "Festive Family Escape enquiry — VCP"
+      detail: "Deluxe Twin — ₦350,000 per night (minimum two nights), breakfast for four.",
+      source: "Packages page · Festive Family Escape",
+      subject: "Website enquiry — Festive Family Escape — VCP"
     },
     eve: {
       label: "The Christmas Eve Soirée",
-      detail: "The Christmas Eve Soirée at Alo Alo — buffet dinner from 6:00 PM on 24 December 2026, ₦40,500 per person.",
-      subject: "Christmas Eve Soirée enquiry — Alo Alo"
+      detail: "Alo Alo buffet dinner, 24 December 2026 from 6:00 PM — ₦40,500 per person.",
+      source: "Dining page · Christmas Eve Soirée",
+      subject: "Website enquiry — Christmas Eve Soirée — Alo Alo"
     },
     day: {
       label: "The Grand Christmas Table",
-      detail: "The Grand Christmas Table at Alo Alo on 25 December 2026 — lunch from 1:00 PM ₦75,000, dinner from 6:00 PM ₦40,500 per person.",
-      subject: "Grand Christmas Table enquiry — Alo Alo"
+      detail: "Alo Alo, 25 December 2026 — lunch from 1:00 PM ₦75,000, dinner from 6:00 PM ₦40,500 per person.",
+      source: "Dining page · Grand Christmas Table",
+      subject: "Website enquiry — Grand Christmas Table — Alo Alo"
     },
     boxing: {
       label: "The Boxing Day Feast",
-      detail: "The Boxing Day Feast at Alo Alo on 26 December 2026 — lunch or dinner from ₦40,500 per person.",
-      subject: "Boxing Day Feast enquiry — Alo Alo"
+      detail: "Alo Alo, 26 December 2026 — lunch or dinner from ₦40,500 per person.",
+      source: "Dining page · Boxing Day Feast",
+      subject: "Website enquiry — Boxing Day Feast — Alo Alo"
     }
   };
 
@@ -109,7 +119,19 @@
   }
 
   function interestMessage(offer) {
-    return "Hello, I am interested in " + offer.detail + " Please share availability. Thank you.";
+    return (
+      "Hello, I clicked Reserve now on the VCP Christmas website.\n\n" +
+      "Offer: " +
+      offer.label +
+      "\n" +
+      "Details: " +
+      offer.detail +
+      "\n" +
+      "Clicked from: " +
+      offer.source +
+      "\n\n" +
+      "Please share availability. Thank you."
+    );
   }
 
   function svgIcon(kind) {
@@ -194,7 +216,7 @@
     var offer = offerFrom(offerKey);
     title.textContent = "Reserve now";
     lead.textContent =
-      "Call, WhatsApp, or email below. Messages open with your interest in " +
+      "Call, WhatsApp, or email below. Your message will name this offer: " +
       offer.label +
       ".";
     fillReserve(offer);
