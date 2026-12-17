@@ -160,9 +160,11 @@
     return link;
   }
 
-  function fillPhone(offer) {
+  function fillReserve(offer) {
     list.replaceChildren();
     var message = encodeURIComponent(interestMessage(offer));
+    var body = message;
+    var subject = encodeURIComponent(offer.subject);
     calls.forEach(function (item) {
       list.appendChild(makeLink(item.href, item.label, "call", "Call"));
     });
@@ -176,12 +178,6 @@
         )
       );
     });
-  }
-
-  function fillEmail(offer) {
-    list.replaceChildren();
-    var body = encodeURIComponent(interestMessage(offer));
-    var subject = encodeURIComponent(offer.subject);
     emailAddresses.forEach(function (address) {
       list.appendChild(
         makeLink(
@@ -196,18 +192,12 @@
 
   function open(kind, offerKey) {
     var offer = offerFrom(offerKey);
-    if (kind === "email") {
-      title.textContent = "Email us";
-      lead.textContent = "We will pre-fill your interest in " + offer.label + ".";
-      fillEmail(offer);
-    } else {
-      title.textContent = "Reserve now";
-      lead.textContent =
-        "Call or WhatsApp below. WhatsApp opens with your interest in " +
-        offer.label +
-        ".";
-      fillPhone(offer);
-    }
+    title.textContent = "Reserve now";
+    lead.textContent =
+      "Call, WhatsApp, or email below. Messages open with your interest in " +
+      offer.label +
+      ".";
+    fillReserve(offer);
     dialog.showModal();
   }
 
